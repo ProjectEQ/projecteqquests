@@ -1,4 +1,4 @@
-# items: 18205, 5120, 18051, 5126, 5128, 14791, 14807, 10034, 14808, 14792, 14806, 10032, 14809
+# items: 18205, 5120, 18051, 5126, 5128, 14791, 14807, 10034, 14808, 14792, 14806, 10032, 14809, 14814
 sub EVENT_SPAWN {
   $x = $npc->GetX();
   $y = $npc->GetY();
@@ -71,6 +71,11 @@ sub EVENT_ITEM {
 		quest::summonitem(14809); #Xog's Reference: Gauntlet
 		quest::ding();
 		quest::exp(10000);
+	}
+	elsif (plugin::check_handin(\%itemcount, 14814 => 1)) { #Vindication of An Iksar Prisoner (freed the traitor instead of killing him)
+		quest::emote("takes the icon and stares at it. His face twists into a look of disdain and he suddenly throws the icon off the balcony. It lands in the water some distance away. Without even a glance at you he says in disgust, 'You're an idiot, $name. You fit your profession well. Leave my sight.'");
+		quest::faction(442,-25); # Faction: Crusaders of Greenmist
+		quest::faction(441,-6); # Faction: Legion of Cabilis
 	}
 	else {
 		plugin::try_tome_handins(\%itemcount, $class, 'Shadowknight');

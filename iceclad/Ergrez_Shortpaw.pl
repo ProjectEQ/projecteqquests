@@ -5,7 +5,7 @@
 # Direwolf Fur Cloak
 # Direwolf Fur Mask
 # Created by Gonner
-# items: 30064, 30065, 30020, 30030, 13407, 30027, 30031, 30097, 30025, 30062, 25019, 30023, 30063, 30029
+# items: 30028, 30064, 30065, 30020, 30030, 13407, 30027, 30031, 30097, 30025, 30062, 30018, 30023, 30063, 30029
 
 
 sub EVENT_SAY {
@@ -36,10 +36,10 @@ if($text=~/low quality dire wolf fur/i){
 quest::say("Bad fur I make into cap for head.  Keep your small furless skull warm.  You bring me two bark bindings for that.  Bindings for sewing."); 
 }
 
-#if($text=~/low quality cougarskin/i){ # Cougarskin Sleeves - Not in DB yet.
+if($text=~/low quality cougarskin/i){ # Cougarskin Sleeves
 
-#quest::say("More cat skin. You bring more meat but this time bring fatty walrus meat.  Many gnolls need for winter fat.  Keeps gnolls healthy."); 
-#}
+quest::say("More cat skin. You bring more meat but this time bring fatty walrus meat.  Many gnolls need for winter fat.  Keeps gnolls healthy."); 
+}
 
 if($text=~/medium quality cougarskin/i){ 
 
@@ -65,14 +65,14 @@ quest::emote("works with the fur for awhile by skinning it and sewing it");
 quest::summonitem(30027); # Cougarskin mask
 }
 
-#if (plugin::check_handin(\%itemcount, 30031 => 1, 30097 => 2)) { # low Quality CougarSkin, Fatty Walrus Meat
-#quest::emote("works with the fur for awhile by skinning it and sewing it"); 
-#quest::summonitem(); # Cougarskin Sleeves - Not In DB yet
-#}
+if (plugin::check_handin(\%itemcount, 30031 => 1, 30097 => 1)) { # Low Quality Cougarskin, Fatty Walrus Meat
+quest::emote("works with the fur for awhile by skinning it and sewing it"); 
+quest::summonitem(30028); # Cougarskin Sleeves
+}
 
 if (plugin::check_handin(\%itemcount, 30025 => 1, 30062 => 2)) { # Medium Quality Dire wolf fur, Skinning Rock
 quest::emote("works with the fur for awhile by skinning it and sewing it"); 
-quest::summonitem(25019); # Dire wolf-hide Cloak
+quest::summonitem(30018); # Direwolf Fur Cloak
 }
 
 if (plugin::check_handin(\%itemcount, 30023 => 1, 30063 => 2)) { # High Quality Dire wolf fur, Bark Bindings

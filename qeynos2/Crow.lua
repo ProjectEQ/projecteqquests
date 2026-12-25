@@ -23,11 +23,14 @@ function event_trade(e)
 		e.other:AddEXP(250);
 		e.other:GiveCash(0,0,6,0);
 
-	elseif(item_lib.check_turn_in(e.trade, {item1 = 9816})) then --sealed package rog prequest, add global check , add npc check?
+	elseif(item_lib.check_turn_in(e.trade, {item1 = 9816})) then --sealed package, rogue 1.5 pre-quest (highpasshold/a_shady_Highpass_citizen.lua)
 		if eq.get_entity_list():IsMobSpawnedByNpcTypeID(2031) then --check if an npc from event is active 
 			e.other:Message(MT.Yellow,"You have smuggled the mysterious package into Qeynos, completing the third task for the Smuggler's Camp.");
 			e.self:Emote("opens the package and examines the contents, then quickly shuts it again. 'You can go now.'");
-			--add global
+			local qglobals = eq.get_qglobals(e.other);
+			if(qglobals["rog-package"] == nil) then
+				eq.set_global("rog-package", "1", 5, "F"); -- third task done: the citizen's "done" checks it
+			end
 			eq.signal(2134, 2); --2134 a gruff voice
 		else 
 			e.self:Say("I wasn't expecting another package from you, ".. e.other:GetCleanName() ..". What exactly is going on here?");

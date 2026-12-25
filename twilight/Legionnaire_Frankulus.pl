@@ -1,5 +1,5 @@
 # warrior Twilight armor
-# items: 4491, 5496, 5497, 3939, 4490, 5494, 5495, 3938, 4493, 5483, 5484, 5485, 3934, 4488, 5489, 5490, 5491, 3936, 4492, 5480, 5481, 5482, 3788, 4489, 5492, 5493, 3933, 4494, 5486, 5487, 5488, 3935
+# items: 4491, 5496, 5497, 3939, 4490, 5494, 5495, 3938, 4493, 5483, 5484, 5485, 3934, 4488, 5489, 5490, 5491, 3936, 4492, 5480, 5481, 5482, 3937, 4489, 5492, 5493, 3933, 4494, 5486, 5487, 5488, 3935
 
 sub EVENT_SAY { 
 
@@ -92,14 +92,14 @@ sub EVENT_ITEM {
 
   elsif (plugin::check_handin(\%itemcount, 4492 => 1, 5480 => 1, 5481 => 1, 5482 => 1)) { # sky jewel, a mark of battle, some petrified toes, and a fire blossom
 
-    quest::summonitem(3788); # helm
+    quest::summonitem(3933); # Soldier's Helm
 
 }
 
 
   elsif (plugin::check_handin(\%itemcount, 4489 => 1, 5492 => 1, 5493 => 1)) { # moon jewel, a mark of swordsmanship, and a water blossom
 
-    quest::summonitem(3933); # pauldrons
+    quest::summonitem(3937); # Soldier's Pauldrons
 }
 
   elsif (plugin::check_handin(\%itemcount, 4494 => 1, 5486 => 1, 5487 => 1, 5488 => 1)) { # astral jewel, a mark of arms, a small sponge, and a scorched rock

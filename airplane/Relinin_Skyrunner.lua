@@ -1,4 +1,4 @@
--- items: 20934, 20850, 20849, 2715, 20853, 20852, 20851, 27731, 20854, 20948, 20855, 2714
+-- items: 20934, 20850, 20849, 14567, 20853, 20852, 20851, 27731, 20854, 20948, 20855, 2714
 function event_spawn(e)
 	eq.set_timer("depop",300000);
 end
@@ -21,7 +21,7 @@ end
 function event_trade(e)
 	local item_lib = require("items");
 	if(item_lib.check_turn_in(e.trade, {item1 = 20934, item2 = 20850, item3 = 20849})) then 	--ranger test of body using auburn tessera, griffon talon, ysgaril root
-		e.other:SummonItem(2715); 	--griffon talon
+		e.other:SummonItem(14567); 	--Griffon Talon Necklace
 		e.other:AddEXP(100000);
 		e.self:Say("Good work, ranger.");
 		eq.depop();

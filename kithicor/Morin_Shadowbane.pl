@@ -1,4 +1,4 @@
-# items: 16548, 5422, 5405, 20638
+# items: 16548, 5422, 5405, 20638, 20639
 sub EVENT_SAY {
  if($text=~/hail/i){
   quest::say("Hail, $name. I am the leader of this beleagured troop of rangers. Even though the once fair Kithicor slowly succumbs to the [darkness] at hand, we shall not abandon the woods without a fight.");
@@ -29,10 +29,10 @@ sub EVENT_ITEM {
   quest::summonitem('5422'); #Short Sword of Morin (5422)
  }
  #Handin: 1x Sealed Ghoul Boss' Log Book (20638)
-#elsif(plugin::check_handin(\%itemcount, 20638 => 1)){
-# quest::say("We meet again, $name. This log reveals much of the machinations of our dark oppressors, but not enough. Deliver these orders to Bryn in Lesser Faydark, and he will provide you with another weapon to aid in our defense of Kithicor.");
-# quest::summonitem('0000'); #Sealed Orders (0000)
-#}
+ elsif(plugin::check_handin(\%itemcount, 20638 => 1)){
+  quest::say("We meet again, $name. This log reveals much of the machinations of our dark oppressors, but not enough. Deliver these orders to Bryn in Lesser Faydark, and he will provide you with another weapon to aid in our defense of Kithicor.");
+  quest::summonitem(20639); # Orders for Bryn
+ }
   #do all other handins first with plugin, then let it do disciplines
   plugin::try_tome_handins(\%itemcount, $class, 'Ranger');
   plugin::return_items(\%itemcount);

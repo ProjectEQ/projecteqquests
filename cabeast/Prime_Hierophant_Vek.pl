@@ -1,4 +1,4 @@
-# items: 51121, 51122, 18206, 5140, 18462, 22917, 7881, 18359, 22916, 14790, 14784, 14785, 10034, 10030, 14786
+# items: 51121, 51122, 18206, 5140, 18462, 22917, 7881, 18359, 22916, 14790, 14784, 14785, 10034, 10030, 14786, 14795, 14805, 10033, 14787
 sub EVENT_SPAWN {
   $x = $npc->GetX();
   $y = $npc->GetY();
@@ -59,6 +59,16 @@ sub EVENT_ITEM {
 		quest::say("Well done");
 		quest::ding();
 		quest::summonitem(14786); # Item: Vek's Reference: Vambraces
+		quest::exp(10000);
+	}
+	elsif (plugin::check_handin(\%itemcount, 14795 =>1 )) { # Illegible Note: Pauldron (Xlixinar Arcut)
+		quest::emote("reads the note and smiles thinly.");
+		quest::say("The Brothers send me another. Your shoulders must bear the weight of our enemies, then. Brew me a spine poison extract: gray colored ice from the high peak of the Frontier Mountains, two pondfish spines and a pot, baked. Brew it with hopeless willow moss, a water flask and a bottle into a grayish liquid, and feed that to one of the froglok slaves. Bring me what is left of it, with two fire emeralds.");
+	}
+	elsif (plugin::check_handin(\%itemcount, 14805 =>1, 10033 =>2 )) { # Froglok Goo, two Fire Emeralds
+		quest::say("Well done");
+		quest::ding();
+		quest::summonitem(14787); # Item: Vek's Reference: Pauldrons
 		quest::exp(10000);
 	}
   plugin::return_items(\%itemcount);

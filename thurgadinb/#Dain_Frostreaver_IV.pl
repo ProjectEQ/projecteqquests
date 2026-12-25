@@ -1,4 +1,4 @@
-# items: 1567, 1500, 30164, 30369, 1465, 30516, 30502, 1199, 8895, 8896, 8886, 8898, 8897
+# items: 1567, 30385, 1747, 1500, 30164, 30369, 1465, 30516, 30502, 1199, 8895, 8896, 8886, 8898, 8897
 sub EVENT_SIGNAL {
 	if($signal==1) {
 		quest::moveto(6,777,66,256,1);
@@ -69,6 +69,18 @@ sub EVENT_ITEM {
     quest::faction(406,100); # Faction: Coldain
     quest::faction(405,100); # Faction: Dain Frostreaver IV
     quest::faction(429,-100); # Faction: King Tormax
+  }
+  #the 10th ring shown to the Dain: Protection of the Dain for an ally
+  elsif(plugin::check_handin(\%itemcount, 30385 => 1)) {
+    if($faction == 1) {
+      quest::say("$name, your deeds have changed the fate of my people forever. Not since the sacrifice of Colin Dain himself has anyone so selflessly risked so much for our well being. Accept this blessing as a token of my gratitude.");
+      quest::summonitem(30385); # Item: Ring of Dain Frostreaver IV
+      quest::summonitem(1747); # Item: Protection of the Dain
+    }
+    else {
+      quest::say("Ye carry my ring, $name, but ye've not yet earned my full trust. Come back when ye have.");
+      quest::summonitem(30385); # Item: Ring of Dain Frostreaver IV
+    }
   }
 #Dirk handin for the 10th ring
   elsif($faction == 1 && plugin::check_handin(\%itemcount, 1465 => 1)) {

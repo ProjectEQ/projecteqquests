@@ -5,9 +5,15 @@ local GORGON_TYPE = 48246;
 local SHIVERBACK_TYPE = 48247;
 local SPINECHILLER_TYPE = 48245;
 local TENTACLE_TYPE = 48252;
+local LAST_WAVE = 25;
 local wave = 0;
 
 function event_spawn(e)
+    -- restored from saved zone state: a leftover of an event nobody is fighting
+    if e.self:IsResumedFromZoneSuspend() then
+        e.self:Depop();
+        return;
+    end
     wave = 0;
     eq.zone_emote(MT.White,"Avatar of Fear shouts, 'Minions of fear hear me now! The temple of the great Cazic Thule has been defiled. I summon you to assist me in its cleansing!");
     e.self:SpellFinished(2128, e.self); -- Avatar of Fear
@@ -17,7 +23,9 @@ function event_waypoint_arrive(e)
 
     if (e.wp == 5) then
         wave = wave +1;
-            if wave == 5 then
+            if wave > LAST_WAVE then
+                return; -- the waves end once the Avatar can be fought
+            elseif wave == 5 then
                 eq.zone_emote(MT.White,"Avatar of Fear shouts, 'In the name of the fearful one, I call forth from the abyss... DREAD!");
                 eq.unique_spawn(48237, 0,0, 625, 1090, -94, 388);
                 SpawnWave();
@@ -41,7 +49,7 @@ function event_waypoint_arrive(e)
             elseif wave == 24 then
                 eq.signal(48240,1); --terror
                 SpawnWave();
-            elseif wave == 25 then
+            elseif wave == LAST_WAVE then
                 e.self:SetSpecialAbility(24, 0); -- Will Not Aggro off
                 e.self:SetSpecialAbility(25, 0); -- Immune to Aggro off 
                 e.self:SetSpecialAbility(35, 0); -- No Harm from Players off

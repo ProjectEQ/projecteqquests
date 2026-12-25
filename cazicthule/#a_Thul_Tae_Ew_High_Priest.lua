@@ -20,7 +20,7 @@ function spawn_guards(e)
 	end
 end
 
-function event_spawn(e)
+function setup_event(e)
    eq.unique_spawn(48057, 0, 0, 589, 1071, -93, 0); -- tahia_felwah
    eq.spawn2(48029, 0, 0, 587, 1055, -94, 0); -- #a_Tae_Ew_Justicar (48029)
    eq.spawn2(48029, 0, 0, 550, 1090, -94, 130);
@@ -32,6 +32,17 @@ function event_spawn(e)
    eq.spawn2(48099, 0, 0, 539, 1024, -38, 259); --a_Thul_Tae_Ew_Warder
 end
 
+function event_spawn(e)
+   -- Restored from saved zone state, the server skips this NPC's spawn2/unique_spawn calls for its
+   -- first seconds, and the restored Tahia depops herself (48057.pl): clear the leftovers and set
+   -- the event up afresh once that window is over.
+   if e.self:IsResumedFromZoneSuspend() then
+      eq.set_timer("resumed", 12000);
+      return;
+   end
+   setup_event(e);
+end
+
 function event_combat(e)
 	if e.joined then
 		eq.set_timer("guards", 1000);
@@ -41,7 +52,11 @@ function event_combat(e)
 end
 
 function event_timer(e)
-	if e.timer == "guards" then
+	if e.timer == "resumed" then
+		eq.stop_timer("resumed");
+		eq.depop_all(48057); eq.depop_all(48030); eq.depop_all(48029); eq.depop_all(48099);
+		setup_event(e);
+	elseif e.timer == "guards" then
 		spawn_guards(e);
 		eq.stop_timer("guards");
 	end

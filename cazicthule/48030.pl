@@ -8,6 +8,12 @@ my $rune_of_faceless_id = 8234;
 
 # npcId = 48030
 sub EVENT_SPAWN {
+    # Restored from saved zone state, this NPC is a leftover of an event nobody is fighting:
+    # depop it, or the event opens again (and its adds pile up) on every zone boot.
+    if ($npc->IsResumedFromZoneSuspend()) {
+        $npc->Depop();
+        return;
+    }
     quest::settimer(1, 12);
 }
 

@@ -96,7 +96,7 @@ function event_say(e)
 		  		eq.set_global("roguepre", "1", 5 , "F")
 				urn = 0;
 		  		e.self:Say("Thanks for playing, " .. e.other:GetName() .. ". Here are your winnings. Come back to our establishment again anytime.");
-      				e.other:GiveCash(prize_money,0,0,0);
+      				e.other:GiveCash(0,0,0,prize_money); -- the chips paid out in platinum (live: 1900 chips, 1900 platinum)
 				
 				prize_money = 0;
 				

@@ -12,6 +12,6 @@ quest::spawn2(116553, 0,0, ($x - 10), $y, $z, $h); # NPC: Ry`Gorr_Basher
 
 sub EVENT_DEATH_COMPLETE {
 
-quest::signal(116119, 0); # NPC: Corbin_Blackwell
+quest::signal(118171, 0); # NPC: Corbin_Blackwell (the escaping walker)
 
 }

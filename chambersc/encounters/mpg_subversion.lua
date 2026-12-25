@@ -186,6 +186,7 @@ end
 
 function event_encounter_load(e)
 	eq.register_npc_event('mpg_subversion', Event.spawn,          306001, Subversion_Spawn);
+	eq.register_npc_event('mpg_subversion', Event.spawn,          306009, Chest_Spawn);
 	eq.register_npc_event('mpg_subversion', Event.say,            306001, Subversion_Say);
 	eq.register_npc_event('mpg_subversion', Event.death_complete, 306001, Subversion_Death);
 	eq.register_npc_event('mpg_subversion', Event.timer,          306001, Subversion_Timer);

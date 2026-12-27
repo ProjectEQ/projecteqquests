@@ -108,11 +108,13 @@ local function delay(n)
   return math.random(5 * 60, 8 * 60) * 1000;
 end
 
+-- (every spawn condition is set on this zone's own instance, eq.get_zone_instance_id(): with 0, a war in an instance of the Great Divide
+-- would turn the conditions of the open zone on and off)
 -- every condition back as the zone has it outside the war: its own spawns up, the war's down
 function Stop_Event()
-  eq.spawn_condition("greatdivide", 0, 1, 1);
+  eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), 1, 1);
   for c = 2, LAST_CONDITION do
-    eq.spawn_condition("greatdivide", 0, c, 0);
+    eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), c, 0);
   end
 end
 
@@ -183,16 +185,16 @@ local function spawn_next_wave()
   if (wave <= #WAVES) then
     local conds = WAVES[wave];
     for _, c in ipairs(conds) do
-      if (eq.get_spawn_condition("greatdivide", 0, c) ~= 0) then
-        eq.spawn_condition("greatdivide", 0, c, 0);  -- (reused: what is left of its earlier wave goes)
+      if (eq.get_spawn_condition("greatdivide", eq.get_zone_instance_id(), c) ~= 0) then
+        eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), c, 0);  -- (reused: what is left of its earlier wave goes)
       end
-      eq.spawn_condition("greatdivide", 0, c, 1);
+      eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), c, 1);
     end
     masters_left = #conds;
     master_timer("backstop", BACKSTOP);
     eq.debug("ring_war: wave " .. wave .. " (conditions " .. table.concat(conds, ",") .. ")", 1);
   elseif (wave == #WAVES + 1) then
-    eq.spawn_condition("greatdivide", 0, NARANDI_CONDITION, 1);
+    eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), NARANDI_CONDITION, 1);
     eq.debug("ring_war: Narandi", 1);
   end
 end
@@ -207,8 +209,8 @@ local function start_war()
   state = "war";
   wave = 0;
   masters_left = 0;
-  eq.spawn_condition("greatdivide", 0, 1, 0);
-  eq.spawn_condition("greatdivide", 0, 2, 1);
+  eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), 1, 0);
+  eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), 2, 1);
   for _, id in ipairs(COMMANDERS) do
     local c = eq.get_entity_list():GetMobByNpcTypeID(id);
     if (c.valid) then
@@ -410,9 +412,9 @@ function Narandi_Death(e)
   master_stop("backstop");
   -- the waves and Narandi's condition off, the zone's own spawns back; the Seneschal (condition 2) stays for the hand-ins
   for c = 3, LAST_CONDITION do
-    eq.spawn_condition("greatdivide", 0, c, 0);
+    eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), c, 0);
   end
-  eq.spawn_condition("greatdivide", 0, 1, 1);
+  eq.spawn_condition("greatdivide", eq.get_zone_instance_id(), 1, 1);
   local s = seneschal();
   if (s.valid) then
     s:Shout("Outlander! You've done it! The Kromrif invasion has been frustrated! Bring me the head of Narandi and your Hero's ring.");

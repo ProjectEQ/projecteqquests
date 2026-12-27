@@ -3,6 +3,6 @@
 
 function event_spawn(e)
     if e.self:IsResumedFromZoneSuspend() then
-        e.self:Depop();
+        e.self:Depop()
     end
 end

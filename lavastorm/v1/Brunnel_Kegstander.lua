@@ -1,6 +1,6 @@
 -- items: 7882, 7885, 7886, 7888, 7889, 7890, 7891, 7892, 7893, 7894, 7895, 7896, 7897, 7898, 7899, 7900, 7901
 -- Brunnel Kegstander: Forged Firebrand Weapons (Fiery Ore, Imp Blood and Essence of Fire for a random Forged Firebrand weapon)
--- Reconstructed from the 2013 quest page.
+-- Reconstructed from the 2013 quest page. He spawns only in Lavastorm version 1, so his script lives in v1/ (it replaces v1's .pl).
 
 function event_say(e)
 	if e.message:findi("hail") then

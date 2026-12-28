@@ -19,7 +19,7 @@ local banter = {
 	d5 = {"Friend, your mind was devoured by maggots years ago. You couldn't think you way out of this tunnel if your unlife depended on it.", "d6"},
 	d6 = {"Shut your trap already. After the centuries that we've been working here, side by side, you'd think that by now you'd have run out of stupid things to say.", "d7"},
 	d7 = {"Hang on, that's it! Look around you, this place is spotless and yet they make us pretend to clean up and poke at the rocks like we're doing something useful. We just want to take a break for a few hours, wander down to the beach, scare someone, maybe even feast on someone's bones or something. That's not askin' too much, is it? All you gotta do is stand here with a pick and tell that idiot heretic pet that you are on the job.", "d8"},
-	d8 = {"Oh, and ya gotta sing the song.", "d9"},
+	d8 = {"Oh, and ya gotta sing the song.", "d9"}, -- d9 carries say links, so event_timer says it
 	d10 = {"We will speed up when you return our mining caps. There are falling rocks all over this place!! We could get killed!!"},
 }
 
@@ -124,7 +124,6 @@ function event_trade(e)
 		-- Bone Shield (9304), Fractured Femur (12195), Bone Chips (13073), Zombie Skin (13074)
 		e.other:QuestReward(e.self, {itemid = eq.ChooseRandom(9304, 12195, 13073, 13074)})
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- END of FILE Zone:toxxulia  ID:414103 -- a_skeleton (ported from tox/38016.pl)

@@ -29,7 +29,6 @@ function event_trade(e)
 		-- Malachite (10015), Lapis Lazuli (10016), Turquoise (10017), Hematite (10018)
 		e.other:QuestReward(e.self, {itemid = eq.ChooseRandom(10015, 10016, 10017, 10018)})
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 function event_waypoint_arrive(e)

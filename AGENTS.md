@@ -101,12 +101,45 @@ local aoe_interval_ms = 60000 -- Time between casts of Rumbling Stone
   guard against duplicate starts. After each wait, confirm the same run is
   still active. Collect finished threads and stop idle timers. Avoid
   `ThreadManager:Clear()` on a shared manager because it clears every thread.
-- For delayed actions, look up the target again by ID. Check `.valid` and
-  confirm its identity before acting. Handle a missing target safely.
 - Cover completion, wipes, timeouts, despawns and reloads. Stop only timers
   owned by the encounter and clean up its temporary spawns and state. Preserve
   earned progress and lockouts. Verify a second attempt in the same zone
   works without leftover timers, spawns or duplicate rewards.
+
+## Client safety and recovery
+
+- Check each lookup for `nil` or a null native pointer (`nullptr`) before use.
+  For a fresh Lua entity, check `mob and mob.valid` and verify the type before
+  casting. Stale pointers can still pass `.valid`. Lua `pcall` cannot prevent
+  a native crash.
+- Never carry event tables or native handles across timers, callbacks or
+  coroutine waits. Save entity and attempt IDs. Look up entities again
+  after calls that can kill, depop or zone them.
+- For player actions, save `CharacterID()` and reacquire the client with
+  `eq.get_entity_list():GetClientByCharID(id)`. For live interactions require
+  `client and client.valid and client:Connected()`. Recheck the instance,
+  attempt and eligibility. Entity IDs can be reused. Verify an NPC's type
+  and spawn identity before acting.
+- Handle linkdead players, client crashes, camping and zoning even if no
+  disconnect callback runs. Expire old prompts and follow the encounter's
+  missing-target behavior so a departure cannot stall or bypass a mechanic.
+- On reconnect or zone restart, check saved progress and lockouts before
+  resuming. Reconcile interrupted hand-ins, purchases and rewards before
+  retrying. Never repeat a charge or grant when the outcome is uncertain.
+
+## Cross-zone communication and broadcasts
+
+- Keep quest communication between zones one-way. Send targeted notifications
+  only. Never build request/reply chains, wait for another zone to respond
+  or echo incoming signals back to the sender.
+- Save required progress before signaling. A destination may be offline, and
+  an NPC type can exist in several instances. Verify the intended instance
+  and current state on receipt. Ignore stale or duplicate signals and recover
+  missed changes from saved state on entry or reload.
+- Use the smallest audience that needs the message. Reserve server-wide
+  broadcasts for rare events that affect the whole server. Have one sender
+  announce each milestone once. Keep combat cues and debugging local. Never
+  send world messages or signals per player, per zone or on each timer tick.
 
 ## Lua hand-ins
 
@@ -159,6 +192,10 @@ local aoe_interval_ms = 60000 -- Time between casts of Rumbling Stone
 - Exercise success, failure and retry paths. Check a second player or spawn
   for shared state leaks and test missing targets, resets and reloads where
   relevant. Distinguish syntax checks from in-game tests.
+- Test disconnects and reconnects during waits, combat and trades. Check
+  missing targets, reused IDs and restarts for lost items or duplicate credit.
+  For cross-zone changes, test an offline destination, a second instance and
+  repeated delivery. Verify only the intended audience receives the message.
 - In the PR, summarize the change and affected files. List the checks run,
   their results and any failures. Note skipped checks, reasons and remaining
   limitations. Include the external SQL link when applicable.

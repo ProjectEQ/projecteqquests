@@ -17,19 +17,16 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 16548}) then -- Strategic Map of Kithicor
+	if eq.handin({[16548] = 1}) then -- Strategic Map of Kithicor
 		e.self:Say("Excellent work, " .. e.other:GetCleanName() .. "!! It is obvious that you are a highly skilled tracker and warrior. Accept this reward, my personal sword which has served me well in countless battles.")
 		e.other:QuestReward(e.self, {itemid = 5422}) -- Short Sword of Morin
-	elseif item_lib.check_turn_in(e.trade, {item1 = 5405}) then -- Ebony Bladed Sword
+	elseif eq.handin({[5405] = 1}) then -- Ebony Bladed Sword
 		e.self:Say("Excellent work, " .. e.other:GetCleanName() .. "!! It is obvious that you are a highly skilled tracker and warrior. Accept this reward, my personal sword which has served me well in countless battles.")
 		e.other:QuestReward(e.self, {itemid = 5422}) -- Short Sword of Morin
-	elseif item_lib.check_turn_in(e.trade, {item1 = 20638}) then -- Sealed Ghoul Boss' Log Book
+	elseif eq.handin({[20638] = 1}) then -- Sealed Ghoul Boss' Log Book
 		e.self:Say("We meet again, " .. e.other:GetCleanName() .. ". This log reveals much of the machinations of our dark oppressors, but not enough. Deliver these orders to Bryn in Lesser Faydark, and he will provide you with another weapon to aid in our defense of Kithicor.")
 		e.other:QuestReward(e.self, {itemid = 20639}) -- Orders for Bryn
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- Scripted By: Senzo

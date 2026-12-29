@@ -11,14 +11,11 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 20636}) then -- Shadowed Code Book
+	if eq.handin({[20636] = 1}) then -- Shadowed Code Book
 		e.self:Say("Their code book! This is worse than I feared. Glidara Myllar keeps watch by the undead marker. Take her this warning, quickly.")
 		e.other:QuestReward(e.self, {itemid = 20635, exp = 2000}) -- Warning to Glidara
-	elseif item_lib.check_turn_in(e.trade, {item1 = 20639}) then -- Orders for Bryn
+	elseif eq.handin({[20639] = 1}) then -- Orders for Bryn
 		e.self:Say("Orders from Morin himself. You have done more for these woods than any of my scouts. Take our finest weapon, the Orc Impaler, and use it well.")
 		e.other:QuestReward(e.self, {itemid = 7330, exp = 10000}) -- Orc Impaler
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

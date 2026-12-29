@@ -41,22 +41,20 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
 	local faction = e.other:GetCharacterFactionLevel(404) -- Truespirit
 
-	if faction >= 43 and item_lib.check_turn_in(e.trade, {item1 = 14376}) then
+	if faction >= 43 and eq.handin({[14376] = 1}) then
 		e.self:Emote("reads the note, eyes widening in panic. He raises his eyes to you and says, 'This is grave news, friend. If the prophecy is allowed to be fulfilled, our strength will vanish into obscurity. Goodness and purity will spread like a plague across the land and the servants of Hate will be powerless to stop it!'")
 		e.other:Faction(404, 1) -- Truespirit
 	end
-	if faction >= 51 and item_lib.check_turn_in(e.trade, {item1 = 14381}) then
+	if faction >= 51 and eq.handin({[14381] = 1}) then
 		e.self:Say("Here, you take this shroud. You must now find the spirit of glohnor and place this item on him. This should force him back into his mummified body and then you must destroy this newly raised form and return to me its wrappings.")
 		e.other:Faction(404, 7) -- Truespirit
 		e.other:QuestReward(e.self, {itemid = 14377}) -- Dark Shroud
 	end
-	if faction >= 58 and item_lib.check_turn_in(e.trade, {item1 = 14379}) then
+	if faction >= 58 and eq.handin({[14379] = 1}) then
 		e.self:Say("You've done it! Your efforts will stand as a tribute to our kind for time eternal, my friend. Although nothing could possibly serve as a just reward for your accomplishments, please accept this as well as my eternal gratitude. It has been fashioned from the wraps of the mummy and shall protect you well.")
 		e.other:Faction(404, 7) -- Truespirit
 		e.other:QuestReward(e.self, {itemid = 14370}) -- Will of Innoruuk
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

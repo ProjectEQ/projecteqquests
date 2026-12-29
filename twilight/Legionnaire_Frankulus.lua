@@ -32,24 +32,21 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 4491, item2 = 5496, item3 = 5497}) then -- cloud jewel, a mark of the martial, and a hope ruby
+	if eq.handin({[4491] = 1, [5496] = 1, [5497] = 1}) then -- cloud jewel, a mark of the martial, and a hope ruby
 		e.other:QuestReward(e.self, {itemid = 3939}) -- Soldier's Boots
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4490, item2 = 5494, item3 = 5495}) then -- star jewel, a mark of the siege, and a blue egg
+	elseif eq.handin({[4490] = 1, [5494] = 1, [5495] = 1}) then -- star jewel, a mark of the siege, and a blue egg
 		e.other:QuestReward(e.self, {itemid = 3938}) -- Soldier's Bracer
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4493, item2 = 5483, item3 = 5484, item4 = 5485}) then -- meteor jewel, a mark of war, a weathered yew wand, and some dew of dawn
+	elseif eq.handin({[4493] = 1, [5483] = 1, [5484] = 1, [5485] = 1}) then -- meteor jewel, a mark of war, a weathered yew wand, and some dew of dawn
 		e.other:QuestReward(e.self, {itemid = 3934}) -- Soldier's Breastplate
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4488, item2 = 5489, item3 = 5490, item4 = 5491}) then -- sun jewel, a mark of archery, a golden torch, and a small meteor fragment
+	elseif eq.handin({[4488] = 1, [5489] = 1, [5490] = 1, [5491] = 1}) then -- sun jewel, a mark of archery, a golden torch, and a small meteor fragment
 		e.other:QuestReward(e.self, {itemid = 3936}) -- Soldier's Greaves
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4492, item2 = 5480, item3 = 5481, item4 = 5482}) then -- sky jewel, a mark of battle, some petrified toes, and a fire blossom
+	elseif eq.handin({[4492] = 1, [5480] = 1, [5481] = 1, [5482] = 1}) then -- sky jewel, a mark of battle, some petrified toes, and a fire blossom
 		e.other:QuestReward(e.self, {itemid = 3933}) -- Soldier's Helm
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4489, item2 = 5492, item3 = 5493}) then -- moon jewel, a mark of swordsmanship, and a water blossom
+	elseif eq.handin({[4489] = 1, [5492] = 1, [5493] = 1}) then -- moon jewel, a mark of swordsmanship, and a water blossom
 		e.other:QuestReward(e.self, {itemid = 3937}) -- Soldier's Pauldrons
-	elseif item_lib.check_turn_in(e.trade, {item1 = 4494, item2 = 5486, item3 = 5487, item4 = 5488}) then -- astral jewel, a mark of arms, a small sponge, and a scorched rock
+	elseif eq.handin({[4494] = 1, [5486] = 1, [5487] = 1, [5488] = 1}) then -- astral jewel, a mark of arms, a small sponge, and a scorched rock
 		e.other:QuestReward(e.self, {itemid = 3935}) -- Soldier's Vambraces
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- END of FILE zone:twilight ID:170136 -- Legionnaire_Frankulus

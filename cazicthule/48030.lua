@@ -16,13 +16,10 @@ function event_spawn(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = rune_of_faceless_id}) then
+	if eq.handin({[rune_of_faceless_id] = 1}) then
 		e.self:Say("Wonderful! This Is precisely what I am seeking. May my magic heal your mind and body.")
 		e.self:CastSpell(greater_rejuv_spell_id, 48030)
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 function event_signal(e)

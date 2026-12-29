@@ -260,8 +260,7 @@ end
 
 -- Sentry Badain: the ninth ring and the Declaration of War
 function Badain_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 30369, item2 = 1567})) then
+  if (eq.handin({[30369] = 1, [1567] = 1})) then
     if (state ~= "idle") then
       e.self:Say("The Kromrif are already upon us, " .. e.other:GetName() .. "! Report to the Seneschal at once!");
       e.other:SummonItem(30369); -- Item: Coldain Hero's Insignia Ring
@@ -277,7 +276,6 @@ function Badain_Trade(e)
     badain_leg = 1;
     e.self:MoveTo(-104, -6, 99, 253, true);
   end
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 function Badain_Say(e)
@@ -333,8 +331,7 @@ end
 
 -- Seneschal Aldikar: the ninth ring for the Orders of Engagement (staging); the ninth ring and Narandi's head for the tenth ring
 function Seneschal_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 30369, item2 = 1739})) then  -- (whenever he's up: the head is one a kill)
+  if (eq.handin({[30369] = 1, [1739] = 1})) then  -- (whenever he's up: the head is one a kill)
     e.self:Emote("unsheathes a knife and shaves the beard from Narandi's face and returns the head to you, 'The Dain will require the beard for his trophy room, please accept this ring on his behalf. May its effect aid you as you have aided us. Be certain to present the ring to the Dain when you're in town. If you remain an ally he will be most gracious, but be warned, if you fall from his good graces he will keep the ring.'");
     e.other:Faction(406, 100); -- Faction: Coldain
     e.other:Faction(405, 100); -- Faction: Dain Frostreaver IV
@@ -342,12 +339,11 @@ function Seneschal_Trade(e)
     e.other:Faction(419, -100); -- Faction: Kromrif
     e.other:SummonItem(30385); -- Item: Ring of Dain Frostreaver IV
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
-  elseif (state == "staging" and item_lib.check_turn_in(e.trade, {item1 = 30369})) then
+  elseif (state == "staging" and eq.handin({[30369] = 1})) then
     e.self:Say("Commit these orders to memory, " .. e.other:GetName() .. ", have them ready to speak at a moment's notice. When you are finished memorizing, repeat them to me. Tell your soldiers to prepare themselves. When the orders are handed to Zrelik we will take up our positions.");
     e.other:SummonItem(30369); -- Item: Coldain Hero's Insignia Ring
     e.other:SummonItem(18511); -- Item: Orders of Engagement
   end
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 function Seneschal_Spawn(e)
@@ -424,12 +420,10 @@ end
 
 -- Zrelik the Scout: the Orders of Engagement start the war; the orders to the troops; a GM's controls
 function Zrelik_Trade(e)
-  local item_lib = require("items");
-  if (state == "staging" and item_lib.check_turn_in(e.trade, {item1 = 18511})) then
+  if (state == "staging" and eq.handin({[18511] = 1})) then
     e.self:Say("At yer service, " .. e.other:GetName() .. ". Remember now, before issuing me an order ya must disengage from any combat and be sure yer speakin to me. I advise you to avoid combat at all costs, your leadership is crucial.");
     start_war();
   end
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 local function call(id, x, y, z)
@@ -483,8 +477,7 @@ end
 -- Get back: Crown of Narandi (1746)
 -- Get back: Shorn Head of Narandi (1741)
 function Churn_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 1741})) then
+  if (eq.handin({[1741] = 1})) then
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
     e.other:SummonItem(1746); -- Item: Crown of Narandi
 
@@ -492,16 +485,13 @@ function Churn_Trade(e)
 
     e.self:Depop();
   end
-
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 -- Hand in.: Shorn Head of Narandi (1741)
 -- Get back: Eye of Narandi (1745)
 -- Get back: Shorn Head of Narandi (1741)
 function Kargin_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 1741})) then
+  if (eq.handin({[1741] = 1})) then
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
     e.other:SummonItem(1745); -- Item: Eye of Narandi
 
@@ -509,16 +499,13 @@ function Kargin_Trade(e)
 
     e.self:Depop();
   end
-
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 -- Hand in.: Shorn Head of Narandi (1741)
 -- Get back: Earring of the Frozen Skull (1744)
 -- Get back: Shorn Head of Narandi (1741)
 function Corbin_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 1741})) then
+  if (eq.handin({[1741] = 1})) then
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
     e.other:SummonItem(1744); -- Item: Earring of the Frozen Skull
 
@@ -526,16 +513,13 @@ function Corbin_Trade(e)
 
     e.self:Depop();
   end
-
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 -- Hand in.: Shorn Head of Narandi (1741)
 -- Get back: Faceguard of Bentos the Hero (1743)
 -- Get back: Shorn Head of Narandi (1741)
 function Dobbin_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 1741})) then
+  if (eq.handin({[1741] = 1})) then
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
     e.other:SummonItem(1743); -- Item: Faceguard of Bentos the Hero
 
@@ -543,16 +527,13 @@ function Dobbin_Trade(e)
 
     e.self:Depop();
   end
-
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 -- Hand in.: Shorn Head of Narandi (1741)
 -- Get back: Choker of the Wretched (1742)
 -- Get back: Shorn Head of Narandi (1741)
 function Garadain_Trade(e)
-  local item_lib = require("items");
-  if (item_lib.check_turn_in(e.trade, {item1 = 1741})) then
+  if (eq.handin({[1741] = 1})) then
     e.other:SummonItem(1741); -- Item: Shorn Head of Narandi
     e.other:SummonItem(1742); -- Item: Choker of the Wretched
 
@@ -560,8 +541,6 @@ function Garadain_Trade(e)
 
     e.self:Depop();
   end
-
-  item_lib.return_items(e.self, e.other, e.trade);
 end
 
 function event_encounter_load(e)

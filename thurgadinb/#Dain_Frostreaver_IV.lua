@@ -47,12 +47,11 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
 	local faction = e.other:GetFaction(e.self)
 	local name = e.other:GetCleanName()
 
 	-- Handin for the 9th ring
-	if faction == 1 and item_lib.check_turn_in(e.trade, {item1 = 1500, item2 = 30164}) then
+	if faction == 1 and eq.handin({[1500] = 1, [30164] = 1}) then
 		e.self:Say("The people of Thurgadin are in your debt, " .. name .. ". Please accept the Coldain Hero's Ring as a token of our gratitude. The curse has been removed from the blade as well. I hope you find it useful against our common foes. When you are interested in assisting me further please show me the blade. Until that day, may Brell bless and protect you.")
 		e.other:Faction(406, 50) -- Coldain
 		e.other:Faction(405, 50) -- Dain Frostreaver IV
@@ -60,7 +59,7 @@ function event_trade(e)
 		e.other:Faction(448, -50) -- Kromzek
 		e.other:QuestReward(e.self, {items = {30369, 1465}, exp = 4000000}) -- 9th ring, Dirk of the Dain
 	-- Tormax's head
-	elseif faction == 1 and item_lib.check_turn_in(e.trade, {item1 = 30516}) then
+	elseif faction == 1 and eq.handin({[30516] = 1}) then
 		e.self:Say("You have done what no Coldain could do, " .. name .. "! This is indeed a glorious say in our people's history. In return for your invaluable service I present you with the Tri-plated Golden Hackle Hammer. Its magic is powerful and I am sure it will serve you well.")
 		eq.zone_emote(2, "Let it be know from this day forth that " .. name .. " and their companions are Heros of the Coldain Kingdom. King Tormax has been slain, it is a time for celebration. Let no tankard go unfilled!")
 		e.other:Faction(406, 100) -- Coldain
@@ -68,7 +67,7 @@ function event_trade(e)
 		e.other:Faction(429, -100) -- King Tormax
 		e.other:QuestReward(e.self, {itemid = 30502}) -- Tri-Plated Golden Hackle Hammer
 	-- the 10th ring shown to the Dain: Protection of the Dain for an ally
-	elseif item_lib.check_turn_in(e.trade, {item1 = 30385}) then
+	elseif eq.handin({[30385] = 1}) then
 		if faction == 1 then
 			e.self:Say(name .. ", your deeds have changed the fate of my people forever. Not since the sacrifice of Colin Dain himself has anyone so selflessly risked so much for our well being. Accept this blessing as a token of my gratitude.")
 			e.other:QuestReward(e.self, {items = {30385, 1747}}) -- Ring of Dain Frostreaver IV, Protection of the Dain
@@ -77,20 +76,19 @@ function event_trade(e)
 			e.other:QuestReward(e.self, {itemid = 30385}) -- Ring of Dain Frostreaver IV
 		end
 	-- Dirk handin for the 10th ring
-	elseif faction == 1 and item_lib.check_turn_in(e.trade, {item1 = 1465}) then
+	elseif faction == 1 and eq.handin({[1465] = 1}) then
 		e.self:Say("My good " .. name .. ", you have served me well. You have flushed out all who sought to oppose me and my people. I am afraid I need to call upon you and your friends one final time. The dissention and treason ran deeper than I had anticipated. Our population has been cleansed, but we lost a full third of our army to the poisonous words of those rebels. In retaliation for your deeds, the Kromrif have made plans to attack us in this, our weakest hour. Can I count on your help outlander?")
 		e.other:QuestReward(e.self, {itemid = 1465}) -- Dirk of the Dain
 	-- Runed Coldain Prayer Shawl (7th shawl)
-	elseif item_lib.check_turn_in(e.trade, {item1 = 1199}) then
+	elseif eq.handin({[1199] = 1}) then
 		e.self:Say("Ah " .. name .. ". I was hoping to see you. We require your skilled hand. The Armory is overtaxed preparing armor for the war we are preparing to wage on the Kromzek. We need you to help by creating some Field Plate for a mission that is near to execution. Go see Loremaster Solstrin in the Hall of Ancestors, give him these orders. He holds the lore recorded on how to make the field plate. Return to me when you have completed a Standard Issue Kit.")
 		e.other:QuestReward(e.self, {items = {8895, 8896}}) -- Runed Coldain Prayer Shawl (Dain approved), Royal Coldain Orders
-	elseif item_lib.check_turn_in(e.trade, {item1 = 8895}) then
+	elseif eq.handin({[8895] = 1}) then
 		e.self:Say("Ah " .. name .. ". I was hoping to see you. We require your skilled hand. The Armory is overtaxed preparing armor for the war we are preparing to wage on the Kromzek. We need you to help by creating some Field Plate for a mission that is near to execution. Go see Loremaster Solstrin in the Hall of Ancestors, give him these orders. He holds the lore recorded on how to make the field plate. Return to me when you have completed a Standard Issue Kit.")
 		e.other:QuestReward(e.self, {items = {8895, 8896}}) -- Runed Coldain Prayer Shawl (Dain approved), Royal Coldain Orders
 	-- Coldain Standard Issue Kit
-	elseif item_lib.check_turn_in(e.trade, {item1 = 8886}) then
+	elseif eq.handin({[8886] = 1}) then
 		e.self:Say("Excellent work " .. name .. ". If I didn't know I would assume this was made by our most skilled artisans.  You must hurry, General Bragmur has formed camp in Iceclad. Take the kit to the General, he had to drudge forward without any armor. His [mission] must be a success if we hope to successfully defend Thurgadin against the Giants.")
 		e.other:QuestReward(e.self, {items = {8898, 8897}}) -- Approved Issue Kit, Expedition Orders
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

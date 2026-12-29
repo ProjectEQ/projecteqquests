@@ -9,9 +9,7 @@ end
 
 function event_trade(e)
 
-	local item_lib = require("items")
-	
-	if item_lib.check_turn_in(e.trade, {item1 = 17600}) then
+	if eq.handin({[17600] = 1}) then
 		e.self:Say("What are you? The Rat's new bag man? Peh, he is useless. That bum drinks any gold he gets. Here ya go, kid!")
 		e.other:Ding()
 		e.other:SummonItem(13901) -- Item: Crow's Special Brew
@@ -23,7 +21,7 @@ function event_trade(e)
 		e.other:AddEXP(250)
 		e.other:GiveCash(0,0,6,0)
 
-	elseif item_lib.check_turn_in(e.trade, {item1 = 9816}) then --sealed package, rogue 1.5 pre-quest (highpasshold/a_shady_Highpass_citizen.lua)
+	elseif eq.handin({[9816] = 1}) then --sealed package, rogue 1.5 pre-quest (highpasshold/a_shady_Highpass_citizen.lua)
 		if eq.get_entity_list():IsMobSpawnedByNpcTypeID(2031) then --check if an npc from event is active 
 			e.other:Message(MT.Yellow,"You have smuggled the mysterious package into Qeynos, completing the third task for the Smuggler's Camp.")
 			e.self:Emote("opens the package and examines the contents, then quickly shuts it again. 'You can go now.'")
@@ -36,8 +34,6 @@ function event_trade(e)
 			e.self:Say("I wasn't expecting another package from you, ".. e.other:GetCleanName() ..". What exactly is going on here?")
 		end
 	end
-	
-	item_lib.return_items(e.self, e.other, e.trade)
 	
 end
 

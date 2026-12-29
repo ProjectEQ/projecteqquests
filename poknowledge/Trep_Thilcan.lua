@@ -15,8 +15,7 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-	if item_lib.check_turn_in(e.trade, {item1 = 15978}) then -- Merchants Crate Of Supplies
+	if eq.handin({[15978] = 1}) then -- Merchants Crate Of Supplies
 		e.self:Say("Fantastic! You got me everything I need to set up shop. Here is some money for your troubles. I hoped you learned something as well. I am sorry I have nothing more to give you except this advice: if you combine a clockwork carapace, a metal rod, gnomish bolts, firewater and grease in a toolbox you should get something nice!")
 		e.other:Ding()
 		e.other:AddEXP(25000)

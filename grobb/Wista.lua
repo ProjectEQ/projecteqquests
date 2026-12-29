@@ -11,12 +11,9 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 13403, item2 = 13403}) then -- 2x Wolf Meat
+	if eq.handin({[13403] = 2}) then -- 2x Wolf Meat
 		e.self:Say("Deez berry gud. Makes berry good suff. Me berry happy. Yous gets more bring dem ta mees. Yous takes dis and tanks fer da meats.")
 		e.other:Faction(376, 1) -- Grobb Merchants
 		e.other:QuestReward(e.self, {itemid = 17004, exp = 200}) -- Large Bag
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

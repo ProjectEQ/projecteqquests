@@ -15,12 +15,9 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 7882, item2 = 7885, item3 = 7886}) then -- Fiery Ore, Imp Blood, Essence of Fire
+	if eq.handin({[7882] = 1, [7885] = 1, [7886] = 1}) then -- Fiery Ore, Imp Blood, Essence of Fire
 		e.self:Say("Well Brell bless ya! These are great, here take this one.")
 		-- a random Forged Firebrand weapon
 		e.other:QuestReward(e.self, {silver = 2, gold = 4, itemid = eq.ChooseRandom(7888, 7889, 7890, 7891, 7892, 7893, 7894, 7895, 7896, 7897, 7898, 7899, 7900, 7901), exp = 2000})
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

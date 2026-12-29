@@ -35,29 +35,26 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 30064, item2 = 30065, item3 = 30065}) then -- Medium Quality Cougarskin, 2x Cutting Shells
+	if eq.handin({[30064] = 1, [30065] = 2}) then -- Medium Quality Cougarskin, 2x Cutting Shells
 		e.self:Emote("works with the fur for awhile by skinning it and sewing it")
 		e.other:QuestReward(e.self, {itemid = 30020}) -- Cougarskin Boots
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 30030, item2 = 13407, item3 = 13407}) then -- High Quality Cougarskin, 2x Mammoth Meat
+	if eq.handin({[30030] = 1, [13407] = 2}) then -- High Quality Cougarskin, 2x Mammoth Meat
 		e.self:Emote("works with the fur for awhile by skinning it and sewing it")
 		e.other:QuestReward(e.self, {itemid = 30027}) -- Cougarskin Mask
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 30031, item2 = 30097}) then -- Low Quality Cougarskin, Fatty Walrus Meat
+	if eq.handin({[30031] = 1, [30097] = 1}) then -- Low Quality Cougarskin, Fatty Walrus Meat
 		e.self:Emote("works with the fur for awhile by skinning it and sewing it")
 		e.other:QuestReward(e.self, {itemid = 30028}) -- Cougarskin Sleeves
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 30025, item2 = 30062, item3 = 30062}) then -- Medium Quality Dire Wolf Fur, 2x Skinning Rock
+	if eq.handin({[30025] = 1, [30062] = 2}) then -- Medium Quality Dire Wolf Fur, 2x Skinning Rock
 		e.self:Emote("works with the fur for awhile by skinning it and sewing it")
 		e.other:QuestReward(e.self, {itemid = 30018}) -- Direwolf Fur Cloak
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 30023, item2 = 30063, item3 = 30063}) then -- High Quality Dire Wolf Fur, 2x Bark Bindings
+	if eq.handin({[30023] = 1, [30063] = 2}) then -- High Quality Dire Wolf Fur, 2x Bark Bindings
 		e.self:Emote("works with the fur for awhile by skinning it and sewing it")
 		e.other:QuestReward(e.self, {itemid = 30029}) -- Dire Wolf-Hide Hood
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 -- END of FILE zone:iceclad ID:110010 -- Ergrez_Shortpaw

@@ -117,9 +117,7 @@ function event_signal(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 13894}) then -- Useless Cloth Cap
+	if eq.handin({[13894] = 1}) then -- Useless Cloth Cap
 		e.self:Say("Aye.. You cut out the middleman..  I shall reward you.. hmm..  I have not found anything. how about..  <CRACK!! SNAP!! RIPP!!>  How about something off meself?")
 		-- Bone Shield (9304), Fractured Femur (12195), Bone Chips (13073), Zombie Skin (13074)
 		e.other:QuestReward(e.self, {itemid = eq.ChooseRandom(9304, 12195, 13073, 13074)})

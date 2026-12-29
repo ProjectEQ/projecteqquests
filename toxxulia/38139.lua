@@ -22,9 +22,7 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 13894}) then -- Useless Cloth Cap
+	if eq.handin({[13894] = 1}) then -- Useless Cloth Cap
 		e.self:Say("Good work, you should be running this operation instead of that Talrigar fellow. Have a small reward. A little bit of the gems I found while tunneling through this rock.")
 		-- Malachite (10015), Lapis Lazuli (10016), Turquoise (10017), Hematite (10018)
 		e.other:QuestReward(e.self, {itemid = eq.ChooseRandom(10015, 10016, 10017, 10018)})

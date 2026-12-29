@@ -20,15 +20,13 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
 	local mystic_or_heretic = e.other:GetClass() == Class.SHAMAN or e.other:GetClass() == Class.NECROMANCER
 
-	if item_lib.check_turn_in(e.trade, {item1 = 8261, item2 = 8258, item3 = 8257}) then -- Bear, Wolf and Panther Fang Necklaces
+	if eq.handin({[8261] = 1, [8258] = 1, [8257] = 1}) then -- Bear, Wolf and Panther Fang Necklaces
 		e.self:Say("Such fine necklaces! Your devotion to the temple is plain to see. Perhaps now I can do you a [favor].")
 		e.other:QuestReward(e.self, {exp = 1000})
-	elseif mystic_or_heretic and item_lib.check_turn_in(e.trade, {item1 = 8268, item2 = 8266, item3 = 8267, item4 = 8265}) then -- Treant Finger, Griffon Down, Griffon Skull, Diseased Bear Liver
+	elseif mystic_or_heretic and eq.handin({[8268] = 1, [8266] = 1, [8267] = 1, [8265] = 1}) then -- Treant Finger, Griffon Down, Griffon Skull, Diseased Bear Liver
 		e.self:Say("The finger, the down, the skull and the liver. Watch closely as the illness takes hold of the wood. Use it well.")
 		e.other:QuestReward(e.self, {itemid = 8071, exp = 5000}) -- Rod of Ulceration
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

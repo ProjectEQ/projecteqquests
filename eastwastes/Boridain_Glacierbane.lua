@@ -27,20 +27,17 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 30265}) then -- Dull Bladed Axe
+	if eq.handin({[30265] = 1}) then -- Dull Bladed Axe
 		e.self:Say("Say! This looks just like the axe my uncle uses. With this I can kill the beast for sure! Now please, be very quiet, I must track my prey. I won't return to Thurgadin without the hide of the rabid tundra kodiak!")
 		local hunter = eq.spawn2(116191, 0, 0, 1547, -2459, 306.5, 0) -- NPC: Boridain_Glacierbane (the hunter)
 		if hunter.valid then
 			hunter:Signal(1)
 		end
 		eq.depop_with_timer()
-	elseif item_lib.check_turn_in(e.trade, {item1 = 30266}) then -- Rabid Kodiak Skin
+	elseif eq.handin({[30266] = 1}) then -- Rabid Kodiak Skin
 		e.self:Say("Yes! I've done it! The vile beast is finally dead. I will at last be revered as the mighty hunter I am. Here is your axe back, I broke it on the killing blow. Take it as proof that you are a friend of the greatest hunter in the history of the Coldain!")
 		e.other:QuestReward(e.self, {itemid = 30267, exp = 5000}) -- Broken Axe
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 local function walk_to(npc)

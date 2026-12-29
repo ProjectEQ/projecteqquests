@@ -26,27 +26,24 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 14783, item2 = 3053}) then
+	if eq.handin({[14783] = 1, [3053] = 1}) then
 		e.self:Say("Well done")
 		e.other:Ding()
 		e.other:QuestReward(e.self, {itemid = 4976, exp = 10000}) -- Trooper Scale Helm
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 14786, item2 = 3060}) then -- Vek's Reference: Vambraces
+	if eq.handin({[14786] = 1, [3060] = 1}) then -- Vek's Reference: Vambraces
 		e.self:Say("Well done")
 		e.other:Ding()
 		e.other:QuestReward(e.self, {itemid = 4979, exp = 10000}) -- Trooper Scale Vambraces
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 14783, item2 = 3056}) then
+	if eq.handin({[14783] = 1, [3056] = 1}) then
 		e.self:Say("Well done")
 		e.other:Ding()
 		e.other:QuestReward(e.self, {itemid = 4977, exp = 10000}) -- Trooper Scale Breastplate
 	end
-	if item_lib.check_turn_in(e.trade, {item1 = 14787, item2 = 3057}) then -- Vek's Reference: Pauldrons, Banded Mantle
+	if eq.handin({[14787] = 1, [3057] = 1}) then -- Vek's Reference: Pauldrons, Banded Mantle
 		e.self:Say("Well done")
 		e.other:Ding()
 		e.other:QuestReward(e.self, {itemid = 4978, exp = 10000}) -- Trooper Scale Pauldron
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

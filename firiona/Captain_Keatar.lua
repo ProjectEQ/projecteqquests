@@ -22,17 +22,14 @@ local function outpost_faction(client)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 12922, item2 = 12922, item3 = 12922, item4 = 12922}) then -- 4x Red Headband
+	if eq.handin({[12922] = 4}) then -- 4x Red Headband
 		e.self:Say("Four raiders fewer to hunt my trackers. Well done, " .. e.other:GetCleanName() .. ". Now, if you want real work, ask me about the [battlemasters].")
 		outpost_faction(e.other)
 		e.other:QuestReward(e.self, {exp = 5000})
-	elseif item_lib.check_turn_in(e.trade, {item1 = 12923, item2 = 12923, item3 = 12923, item4 = 12923}) then -- 4x Goblin Bracers
+	elseif eq.handin({[12923] = 4}) then -- 4x Goblin Bracers
 		e.self:Say("Battlemaster bracers! Their raids will falter without them. Take this, with the outpost's thanks.")
 		outpost_faction(e.other)
 		-- a random piece of Faydark Ringmail
 		e.other:QuestReward(e.self, {itemid = eq.ChooseRandom(12924, 12925, 12926, 12927, 12928, 12929, 12930, 12931, 12932, 12933), exp = 10000})
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end

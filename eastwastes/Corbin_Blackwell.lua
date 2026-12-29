@@ -26,9 +26,7 @@ function event_say(e)
 end
 
 function event_trade(e)
-	local item_lib = require("items")
-
-	if item_lib.check_turn_in(e.trade, {item1 = 1046, item2 = 30162}) then -- Shackle key, Mithril Coldain Insignia Ring
+	if eq.handin({[1046] = 1, [30162] = 1}) then -- Shackle key, Mithril Coldain Insignia Ring
 		e.self:Say("I thought I was a dwarfskin rug there for a minute! Thank Brell for your help stranger! Now cover me while I make good my escape. I am weakened and cannot endure much more.")
 		e.other:QuestReward(e.self, {itemid = 30162}) -- Mithril Coldain Insignia Ring
 		local corbin = eq.spawn2(118171, 234, 0, e.self:GetX(), e.self:GetY(), e.self:GetZ(), e.self:GetHeading()) -- NPC: Corbin_Blackwell (the walker)
@@ -37,7 +35,6 @@ function event_trade(e)
 		end
 		eq.depop_with_timer()
 	end
-	item_lib.return_items(e.self, e.other, e.trade)
 end
 
 function event_waypoint_depart(e)
